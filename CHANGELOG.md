@@ -13,6 +13,17 @@ All notable public changes will be documented here. The format follows Keep a Ch
 ### Security
 
 - Added private vulnerability-reporting guidance and a public-release secret/identity review gate.
+- Dependency security update: `npm audit` reports zero findings again, development tooling included (on 25 December 2026 it reported 17 against the v0.1.2 lockfile, six of them in production dependencies).
+  - cross-spawn 7.0.6 → 7.1.2, ws 8.21.1 → 8.23.4, es-toolkit 1.47.1 → 1.54.0 and semver 7.8.5 → 7.8.6.
+  - DOMPurify override 3.4.17 → 3.5.2 (GHSA-qm7q-q8h9-jg8q, GHSA-hrxw-jjj6-2g2j).
+  - KaTeX override for Mermaid 0.18.11 → 0.19.2: the KaTeX maintainers deprecated 0.18.11 as published by accident.
+  - Development tooling: the shadcn CLI 3.8.3 → 4.24.1 and typescript-eslint 8.77.0 clear the remaining minimatch, ts-morph and Zod findings. The brace-expansion overrides for typescript-eslint and ts-morph are removed, because minimatch 11 needs brace-expansion 5.1.6 or newer.
+
+### Changed
+
+- marked 18.0.5 → 18.0.9.
+- GitHub Actions, pinned by commit: checkout 7.0.1, setup-node 7.1.0, upload-artifact 7.0.2 and supabase/setup-cli 3.2.0.
+- Dependabot groups minor and patch updates into one pull request per dependency type, leaves ESLint and TypeScript major versions to a planned migration, and uses its default labels (the configured ones did not exist).
 
 ### Known limitations
 
