@@ -22,7 +22,9 @@ All notable public changes will be documented here. The format follows Keep a Ch
 ### Changed
 
 - marked 18.0.5 → 18.0.9.
-- GitHub Actions, pinned by commit: checkout 7.0.1, setup-node 7.1.0, upload-artifact 7.0.2 and supabase/setup-cli 3.2.0.
+- AI SDK: `ai` 6.0.277, `@ai-sdk/google` 3.0.121, `@ai-sdk/google-vertex` 4.0.197, `@ai-sdk/openai` 3.0.109 and `@ai-sdk/react` 3.0.280.
+- Development tooling: Tailwind CSS 4.3.5, tw-animate-css 1.5.0, Playwright 1.66.1 and `@eslint/eslintrc` 3.3.7.
+- GitHub Actions, pinned by commit: checkout 7.0.1, setup-node 7.2.0, upload-artifact 7.0.2, dependency-review-action 5.0.1 and supabase/setup-cli 3.2.0.
 - Dependabot groups minor and patch updates into one pull request per dependency type, leaves ESLint and TypeScript major versions to a planned migration, and uses its default labels (the configured ones did not exist).
 
 ### Known limitations
