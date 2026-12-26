@@ -18,6 +18,10 @@ const rootLayoutSource = readFileSync(
     new URL("../../app/layout.tsx", import.meta.url),
     "utf8",
 );
+const fontsSource = readFileSync(
+    new URL("../../app/fonts/index.ts", import.meta.url),
+    "utf8",
+);
 
 test("iSystem public pages use the restrained display scale", () => {
     assert.match(rendererSource, /className="isystem-public-display/);
@@ -53,8 +57,9 @@ test("system, capability, and offer views avoid generic equal-card grids", () =>
 });
 
 test("iSystem loads its configured display face instead of falling back to Inter", () => {
-    assert.match(rootLayoutSource, /Instrument_Sans/);
-    assert.match(rootLayoutSource, /--font-instrument-sans/);
+    assert.match(rootLayoutSource, /className=\{`\$\{fontVariables\} antialiased`\}/);
+    assert.match(fontsSource, /files\/instrument-sans-latin\.woff2/);
+    assert.match(fontsSource, /--font-instrument-sans/);
     assert.match(globalsCss, /font-family:\s*var\(--public-font-display\)/);
 });
 
