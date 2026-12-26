@@ -24,6 +24,17 @@ Files under `public/isystem-assets/` are official iSystem project identity asset
 
 The public snapshot must include the corresponding OFL license text alongside the font files.
 
+### Interface fonts
+
+`src/app/fonts/files/` holds the unmodified WOFF2 files that Google Fonts serves for the interface, retrieved on 2026-12-26 from `fonts.gstatic.com`. They are the same files the build downloaded before. Each font is under the SIL Open Font License 1.1, with its own license text in `src/app/fonts/licenses/`, copied from <https://github.com/google/fonts>. `PUBLIC_SNAPSHOT_MANIFEST.sha256` records the checksum of every file.
+
+| Font | Google Fonts release | Files | Source |
+|---|---|---|---|
+| Inter | v21 | 7 | <https://github.com/rsms/inter> |
+| Instrument Sans | v4 | 2 | <https://github.com/Instrument/instrument-sans> |
+| Geist Mono | v6 | 6 | <https://github.com/vercel/geist-font> |
+| Noto Sans Arabic | v33 | 5 | <https://github.com/notofonts/arabic> |
+
 ## Environment map
 
 `public/three/environments/potsdamer_platz_1k.hdr` is the Potsdamer Platz HDRI by Greg Zaal from Poly Haven, released under CC0: <https://polyhaven.com/a/potsdamer_platz>.

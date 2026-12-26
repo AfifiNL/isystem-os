@@ -20,7 +20,9 @@ regenerated with `npm run license:inventory` for every release.
   `type-fest` offers MIT/CC0-1.0; the inventory records the exact package
   metadata for each version.
 - `public/fonts/OFL.txt` contains the applicable SIL Open Font License notice
-  for the checked-in font asset. Public image assets and their provenance are
+  for the font files in `public/fonts/`. The interface fonts in `src/app/fonts/`
+  (Inter, Instrument Sans, Geist Mono and Noto Sans Arabic) carry their own
+  license texts in `src/app/fonts/licenses/`. Font and image provenance is
   documented in [`docs/asset-provenance.md`](docs/asset-provenance.md).
 - The public image-processing path expects an operator-provided system
   `ffmpeg`/`ffprobe`; this snapshot does not redistribute `ffmpeg-static` or a

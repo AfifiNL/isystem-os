@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
-import { Geist_Mono, Instrument_Sans, Inter, Noto_Sans_Arabic } from "next/font/google";
+import { fontVariables } from "./fonts";
 import "./globals.css";
 import { getActiveTemplate } from "@/features/templates/actions";
 import { pickSiteDescription } from "@/features/templates/site-description";
@@ -15,33 +15,6 @@ import {
   isNonLocalizedPath,
   isSupportedLocale,
 } from "@/shared/lib/i18n/routing";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument-sans",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const notoSansArabic = Noto_Sans_Arabic({
-  variable: "--font-arabic",
-  subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
 
 export async function generateMetadata(): Promise<Metadata> {
   const { settings, config, locale } = await getActiveTemplate();
@@ -103,7 +76,7 @@ export default async function RootLayout({
   return (
     <html lang={resolvedLocale} dir={direction} suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${instrumentSans.variable} ${geistMono.variable} ${notoSansArabic.variable} antialiased`}
+        className={`${fontVariables} antialiased`}
         suppressHydrationWarning
       >
         <ThreeWarningsSilencer />
