@@ -11,11 +11,23 @@ const DEV_SERVER_NAMES: Readonly<Record<string, string>> = {
 
 const normalizeFontName = (name: string) => name.trim().replace(/^["']|["']$/g, "").toLowerCase();
 
-/** Completes a font name or stack such as `Instrument Sans, sans-serif`. */
-export function resolveFontStack(value: string): string {
-    const [first = "", ...fallbacks] = value.split(",");
-    const devServerName = DEV_SERVER_NAMES[normalizeFontName(first)];
-    if (!devServerName) return value;
+/** Used after a font that is not stored in src/app/fonts, or has not loaded. */
+const DEFAULT_FONT = "Inter";
 
-    return [first, devServerName, ...fallbacks].map((name) => name.trim()).join(", ");
+/**
+ * Completes a single font name such as `Instrument Sans` with fallbacks. A
+ * stack that already has its own fallbacks keeps them.
+ */
+export function resolveFontStack(value: string): string {
+    const isFontFunction = value.includes("(");
+    if (isFontFunction) return value;
+
+    const [first = "", ...ownFallbacks] = value.split(",").map((name) => name.trim());
+    const fontName = normalizeFontName(first);
+    const devServerName = DEV_SERVER_NAMES[fontName];
+    const isDefaultFont = fontName === DEFAULT_FONT.toLowerCase();
+    const defaultFallbacks = isDefaultFont ? ["sans-serif"] : [DEFAULT_FONT, "sans-serif"];
+    const fallbacks = ownFallbacks.length > 0 ? ownFallbacks : defaultFallbacks;
+
+    return [first, ...(devServerName ? [devServerName] : []), ...fallbacks].join(", ");
 }

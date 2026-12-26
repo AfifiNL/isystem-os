@@ -57,7 +57,7 @@ test("system, capability, and offer views avoid generic equal-card grids", () =>
 });
 
 test("iSystem loads its configured display face instead of falling back to Inter", () => {
-    assert.match(rootLayoutSource, /className=\{`\$\{fontVariables\} antialiased`\}/);
+    assert.match(rootLayoutSource, /<html[^>]*className=\{fontVariables\}/);
     assert.match(fontsSource, /files\/instrument-sans-latin\.woff2/);
     assert.match(fontsSource, /--font-instrument-sans/);
     assert.match(globalsCss, /font-family:\s*var\(--public-font-display\)/);

@@ -82,3 +82,9 @@ test("the layout loads the extra character sets before the main files, which mus
 
   assert.ok(extraSets >= 0 && mainFiles > extraSets);
 });
+
+test("the font variables sit on <html>, where the theme resolves --font-sans", () => {
+  const layout = readFileSync(join(fontsDir, "..", "layout.tsx"), "utf8");
+
+  assert.match(layout, /<html[^>]*className=\{fontVariables\}/);
+});

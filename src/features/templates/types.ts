@@ -264,7 +264,7 @@ export interface TemplateConfig {
     designTokens?: DesignTokens;
     /** Optional public appearance strategy for template renderers. */
     appearance?: TemplateAppearanceConfig;
-    /** Google Fonts family names to load */
+    /** Font names. Only the fonts in src/app/fonts are loaded; any other name shows in Inter unless the visitor has it installed. */
     fonts: { heading: string; body: string };
     navLinks: NavLink[];
     /** Optional nested public navigation menus. Site chrome may override these per workspace. */
