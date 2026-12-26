@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
+import "./fonts/extended-subsets.css";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 import { getActiveTemplate } from "@/features/templates/actions";

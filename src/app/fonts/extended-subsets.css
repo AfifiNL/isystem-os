@@ -2,11 +2,13 @@
  * Character sets beyond the preloaded file of each font in ./index.ts, plus the
  * Arial-based faces that keep the layout still while a font loads.
  * Browsers fetch a file only when a page uses a character in its unicode-range.
+ * Some ranges overlap with the main file, which must win: layout.tsx therefore
+ * loads this file before ./index.ts.
  * Sources and versions: docs/asset-provenance.md.
  */
 
 @font-face {
-  font-family: "Inter Extended";
+  font-family: "Inter";
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
@@ -15,7 +17,7 @@
 }
 
 @font-face {
-  font-family: "Inter Extended";
+  font-family: "Inter";
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
@@ -24,7 +26,7 @@
 }
 
 @font-face {
-  font-family: "Inter Extended";
+  font-family: "Inter";
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
@@ -33,7 +35,7 @@
 }
 
 @font-face {
-  font-family: "Inter Extended";
+  font-family: "Inter";
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
@@ -42,7 +44,7 @@
 }
 
 @font-face {
-  font-family: "Inter Extended";
+  font-family: "Inter";
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
@@ -52,7 +54,7 @@
 }
 
 @font-face {
-  font-family: "Inter Extended";
+  font-family: "Inter";
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
@@ -72,7 +74,7 @@
 }
 
 @font-face {
-  font-family: "Instrument Sans Extended";
+  font-family: "Instrument Sans";
   font-style: normal;
   font-weight: 500 700;
   font-stretch: 100%;
@@ -93,7 +95,7 @@
 }
 
 @font-face {
-  font-family: "Geist Mono Extended";
+  font-family: "Geist Mono";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
@@ -102,7 +104,7 @@
 }
 
 @font-face {
-  font-family: "Geist Mono Extended";
+  font-family: "Geist Mono";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
@@ -111,7 +113,7 @@
 }
 
 @font-face {
-  font-family: "Geist Mono Extended";
+  font-family: "Geist Mono";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
@@ -120,7 +122,7 @@
 }
 
 @font-face {
-  font-family: "Geist Mono Extended";
+  font-family: "Geist Mono";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
@@ -130,7 +132,7 @@
 }
 
 @font-face {
-  font-family: "Geist Mono Extended";
+  font-family: "Geist Mono";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
@@ -150,7 +152,7 @@
 }
 
 @font-face {
-  font-family: "Noto Sans Arabic Extended";
+  font-family: "Noto Sans Arabic";
   font-style: normal;
   font-weight: 400 700;
   font-stretch: 100%;
@@ -169,7 +171,7 @@
 }
 
 @font-face {
-  font-family: "Noto Sans Arabic Extended";
+  font-family: "Noto Sans Arabic";
   font-style: normal;
   font-weight: 400 700;
   font-stretch: 100%;
@@ -197,7 +199,7 @@
 }
 
 @font-face {
-  font-family: "Noto Sans Arabic Extended";
+  font-family: "Noto Sans Arabic";
   font-style: normal;
   font-weight: 400 700;
   font-stretch: 100%;
@@ -209,7 +211,7 @@
 }
 
 @font-face {
-  font-family: "Noto Sans Arabic Extended";
+  font-family: "Noto Sans Arabic";
   font-style: normal;
   font-weight: 400 700;
   font-stretch: 100%;

@@ -21,7 +21,7 @@ All notable public changes will be documented here. The format follows Keep a Ch
 
 ### Changed
 
-- The interface fonts are stored in the repository, so a build no longer contacts Google Fonts. Google sometimes returns a font address without a file extension, and `next/font/google` in Next.js 15.5 then stops the build with "Cannot read properties of null (reading '1')". Pages look the same.
+- The interface fonts are stored in the repository, so a build no longer contacts Google Fonts. Google sometimes returns a font address without a file extension, and `next/font/google` in Next.js 15.5 then stops the build with "Cannot read properties of null (reading '1')". The fonts keep their real family names, so templates and client configurations can still ask for "Inter" or "Instrument Sans".
 - marked 18.0.5 → 18.0.9.
 - AI SDK: `ai` 6.0.277, `@ai-sdk/google` 3.0.121, `@ai-sdk/google-vertex` 4.0.197, `@ai-sdk/openai` 3.0.109 and `@ai-sdk/react` 3.0.280.
 - Development tooling: Tailwind CSS 4.3.5, tw-animate-css 1.5.0, Playwright 1.66.1 and `@eslint/eslintrc` 3.3.7.
