@@ -74,12 +74,12 @@ export default async function RootLayout({
         : DEFAULT_LOCALE;
   const direction = getLocaleDirection(resolvedLocale);
 
+  // The font variables belong on <html>: the theme resolves --font-sans there,
+  // so on <body> they come too late and text without a font class, including
+  // the whole dashboard, falls back to the browser's Times.
   return (
-    <html lang={resolvedLocale} dir={direction} suppressHydrationWarning>
-      <body
-        className={`${fontVariables} antialiased`}
-        suppressHydrationWarning
-      >
+    <html lang={resolvedLocale} dir={direction} className={fontVariables} suppressHydrationWarning>
+      <body className="antialiased" suppressHydrationWarning>
         <ThreeWarningsSilencer />
         <AuthListener />
         {children}

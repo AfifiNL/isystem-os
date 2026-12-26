@@ -28,6 +28,10 @@ All notable public changes will be documented here. The format follows Keep a Ch
 - GitHub Actions, pinned by commit: checkout 7.0.1, setup-node 7.2.0, upload-artifact 7.0.2, dependency-review-action 5.0.1 and supabase/setup-cli 3.2.0.
 - Dependabot groups minor and patch updates into one pull request per dependency type, leaves ESLint and TypeScript major versions to a planned migration, and uses its default labels (the configured ones did not exist).
 
+### Fixed
+
+- Text no longer falls back to the browser's Times. The font variables now sit on `<html>`, so text without a font class, including the dashboard, shows in Inter. Template headings that name a font the project does not store ("Instrument Serif", "Outfit", "Playfair Display") show in Inter as well.
+
 ### Known limitations
 
 - Product capabilities remain beta and are tracked in [the feature maturity matrix](docs/features-and-maturity.md).
