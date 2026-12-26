@@ -1,4 +1,5 @@
 import type { DesignTokens, TemplateConfig, ThemeColors } from "./types";
+import { resolveFontStack } from "./font-stacks";
 
 function buildDefaultDesignTokens(colors: ThemeColors): DesignTokens {
     return {
@@ -65,6 +66,8 @@ export function resolveDesignTokens(config: TemplateConfig): DesignTokens {
 
 export function buildTemplateCssVariables(config: TemplateConfig): Record<string, string> {
     const tokens = resolveDesignTokens(config);
+    const headingFont = resolveFontStack(config.fonts.heading);
+    const bodyFont = resolveFontStack(config.fonts.body);
 
     const variables: Record<string, string> = {
         "--template-primary": config.colors.primary,
@@ -74,10 +77,10 @@ export function buildTemplateCssVariables(config: TemplateConfig): Record<string
         "--template-gradient-from": config.colors.gradientFrom,
         "--template-gradient-to": config.colors.gradientTo,
         "--template-shadow-tint": config.colors.shadowTint,
-        "--template-font-heading": config.fonts.heading,
-        "--template-font-body": config.fonts.body,
-        "--public-font-display": config.fonts.heading,
-        "--public-font-body": config.fonts.body,
+        "--template-font-heading": headingFont,
+        "--template-font-body": bodyFont,
+        "--public-font-display": headingFont,
+        "--public-font-body": bodyFont,
         "--template-surface-canvas": tokens.surfaces.canvas,
         "--template-surface-light": tokens.surfaces.light,
         "--template-surface-soft": tokens.surfaces.soft,

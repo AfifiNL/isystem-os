@@ -1,11 +1,11 @@
 import localFont from "next/font/local";
-import "./extended-subsets.css";
 
 // The fonts are stored in this repository, so a build never contacts Google.
-// Each call holds the character set that is preloaded; the "Extended" families
-// in extended-subsets.css cover the rest. They are separate families because
-// the dev server (Turbopack) ignores `declarations`. next/font accepts only
-// literal arguments, so the ranges cannot move to shared constants.
+// Each call holds the character set that is preloaded; extended-subsets.css adds
+// the rest under the same family name. Keep the real names: templates and client
+// configs ask for "Instrument Sans" or "Inter" directly. The dev server
+// (Turbopack) ignores `declarations`, so each fallback list repeats the name.
+// next/font accepts only literal arguments, so nothing here can be shared.
 
 const inter = localFont({
   src: "./files/inter-latin.woff2",
@@ -14,8 +14,9 @@ const inter = localFont({
   style: "normal",
   display: "swap",
   adjustFontFallback: false,
-  fallback: ["Inter Extended", "Inter Fallback"],
+  fallback: ["Inter", "Inter Fallback"],
   declarations: [
+    { prop: "font-family", value: "Inter" },
     {
       prop: "unicode-range",
       value:
@@ -31,8 +32,9 @@ const instrumentSans = localFont({
   style: "normal",
   display: "swap",
   adjustFontFallback: false,
-  fallback: ["Instrument Sans Extended", "Instrument Sans Fallback"],
+  fallback: ["Instrument Sans", "Instrument Sans Fallback"],
   declarations: [
+    { prop: "font-family", value: "Instrument Sans" },
     { prop: "font-stretch", value: "100%" },
     {
       prop: "unicode-range",
@@ -49,8 +51,9 @@ const geistMono = localFont({
   style: "normal",
   display: "swap",
   adjustFontFallback: false,
-  fallback: ["Geist Mono Extended", "Geist Mono Fallback"],
+  fallback: ["Geist Mono", "Geist Mono Fallback"],
   declarations: [
+    { prop: "font-family", value: "Geist Mono" },
     {
       prop: "unicode-range",
       value:
@@ -66,8 +69,9 @@ const notoSansArabic = localFont({
   style: "normal",
   display: "swap",
   adjustFontFallback: false,
-  fallback: ["Noto Sans Arabic Extended", "Noto Sans Arabic Fallback"],
+  fallback: ["Noto Sans Arabic", "Noto Sans Arabic Fallback"],
   declarations: [
+    { prop: "font-family", value: "Noto Sans Arabic" },
     { prop: "font-stretch", value: "100%" },
     {
       prop: "unicode-range",

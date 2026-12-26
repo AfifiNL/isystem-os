@@ -6,7 +6,13 @@ import { fileURLToPath } from "node:url";
 
 const fontsDir = dirname(fileURLToPath(import.meta.url));
 const srcDir = join(fontsDir, "..", "..");
-const FAMILIES = ["inter", "instrument-sans", "geist-mono", "noto-sans-arabic"];
+const FAMILY_NAMES: Record<string, string> = {
+  inter: "Inter",
+  "instrument-sans": "Instrument Sans",
+  "geist-mono": "Geist Mono",
+  "noto-sans-arabic": "Noto Sans Arabic",
+};
+const FAMILIES = Object.keys(FAMILY_NAMES);
 const WOFF2_SIGNATURE = "wOF2";
 
 const readFontSource = (name: string) => {
@@ -53,4 +59,26 @@ test("each font ships with its own licence text", () => {
     assert.match(licence, /^Copyright \d{4} The .+ Project Authors/, family);
     assert.match(licence, /SIL OPEN FONT LICENSE Version 1\.1/, family);
   }
+});
+
+test("every font keeps its real name, because templates and client configs ask for it", () => {
+  const loader = readFontSource("index.ts");
+  const faces = readFontSource("extended-subsets.css").match(/@font-face \{[^}]*\}/g) ?? [];
+
+  for (const [slug, name] of Object.entries(FAMILY_NAMES)) {
+    assert.ok(loader.includes(`{ prop: "font-family", value: "${name}" }`), `${name} in index.ts`);
+    const ownFaces = faces.filter((face) => face.includes(`./files/${slug}-`));
+    assert.ok(ownFaces.length > 0, name);
+    for (const face of ownFaces) {
+      assert.ok(face.includes(`font-family: "${name}";`), `${name} in ${face}`);
+    }
+  }
+});
+
+test("the layout loads the extra character sets before the main files, which must win", () => {
+  const layout = readFileSync(join(fontsDir, "..", "layout.tsx"), "utf8");
+  const extraSets = layout.indexOf('import "./fonts/extended-subsets.css"');
+  const mainFiles = layout.indexOf('from "./fonts"');
+
+  assert.ok(extraSets >= 0 && mainFiles > extraSets);
 });
